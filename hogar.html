@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Green4ever - Hogar</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="background-layer"></div>
+
+<div class="page-front">
+
+<div class="topbar">
+
+<div class="topbar-left">
+
+<button class="menu-button" onclick="abrirMenu()" aria-label="Abrir menú">
+
+<span></span>
+
+<span></span>
+
+<span></span>
+
+</button>
+
+<div class="logo">GREEN4EVER</div>
+
+</div>
+
+</div>
+
+<div class="menu-overlay" id="menuOverlay" onclick="cerrarMenu()"></div>
+
+<div class="side-menu" id="sideMenu">
+
+<button class="menu-close" onclick="cerrarMenu()">✕</button>
+
+<nav class="menu-nav">
+
+<a href="index.html" class="menu-link">Inicio</a>
+
+<a href="hogar.html" class="menu-link">Hogar</a>
+
+<a href="blog.html" class="menu-link">Blog</a>
+
+<a href="gacha.html" class="menu-link">Gacha</a>
+
+</nav>
+
+</div>
+
+<section class="contenido-section">
+
+<h2 class="titulo-seccion">Hogar</h2>
+
+<div class="contenedor">
+
+<button onclick="abrirPerfil()" style="width:100%; padding: 15px; font-size: 1rem;">👤 Ver mi perfil</button>
+
+</div>
+
+</section>
+
+<div class="flash" id="flash"></div>
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="formulario" id="perfilForm" style="display:none;">
+
+<button class="cerrar-form" onclick="cerrarPerfil()">✕</button>
+
+<h2>Mi perfil</h2>
+
+<input type="text" id="perfilUsuario" placeholder="Nombre de usuario">
+
+<textarea id="perfilDescripcion" placeholder="Breve descripción"></textarea>
+
+<input type="file" id="perfilFoto" accept="image/*">
+
+<button onclick="guardarPerfil()">Guardar perfil</button>
+
+<hr>
+
+<h3>Guardados</h3>
+
+<div id="guardadosPerfil"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

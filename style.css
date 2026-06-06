@@ -1,0 +1,949 @@
+/* ========================= */
+/* GENERAL */
+/* ========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#151a1f;
+font-family:Arial,sans-serif;
+color:white;
+overflow-x:hidden;
+min-height:100vh;
+position:relative;
+}
+
+.background-layer{
+position:fixed;
+inset:0;
+z-index:-20;
+pointer-events:none;
+background: linear-gradient(180deg, #5a5f6f 0%, #3b4250 65%, #1f2632 100%);
+overflow:hidden;
+}
+
+.page-front{
+position:relative;
+z-index:1;
+}
+
+/* ========================= */
+/* LOGO */
+/* ========================= */
+
+.logo{
+position:static;
+font-size:1.2rem;
+font-weight:bold;
+letter-spacing:4px;
+color:white;
+text-shadow:
+0 0 8px #00ff88,
+0 0 20px #00ff88;
+}
+
+/* ========================= */
+/* BUSCADOR */
+/* ========================= */
+
+.busqueda-container{
+width:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+margin-top:30px;
+position:relative;
+z-index:50;
+}
+
+#busqueda{
+width:60%;
+max-width:750px;
+padding:15px;
+font-size:1rem;
+border:none;
+outline:none;
+border-radius:15px;
+background:rgba(255,255,255,0.08);
+color:white;
+backdrop-filter:blur(5px);
+}
+
+#sugerencias{
+width:60%;
+max-width:750px;
+background:#1f252c;
+border-radius:0 0 15px 15px;
+overflow:hidden;
+}
+
+.sugerencia{
+padding:12px;
+cursor:pointer;
+}
+
+.sugerencia:hover{
+background:rgba(255,255,255,0.08);
+}
+
+/* ========================= */
+/* TITULOS */
+/* ========================= */
+
+.titulo-seccion{
+color:#00ff88;
+margin-bottom:20px;
+font-size:1.6rem;
+}
+
+/* ========================= */
+/* SECCIONES */
+/* ========================= */
+
+.categorias-section,
+.contenido-section{
+padding:40px;
+}
+
+/* ========================= */
+/* CATEGORIAS */
+/* ========================= */
+
+.categorias-container{
+display:flex;
+gap:20px;
+overflow-x:auto;
+padding-bottom:10px;
+}
+
+.categoria-card{
+min-width:220px;
+height:140px;
+border-radius:15px;
+overflow:hidden;
+position:relative;
+cursor:pointer;
+background:#222;
+transition:.3s;
+}
+
+.categoria-card:hover{
+transform:scale(1.05);
+}
+
+.categoria-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(.7);
+pointer-events:none;
+}
+
+.categoria-nombre{
+position:absolute;
+bottom:15px;
+left:15px;
+font-size:1.1rem;
+font-weight:bold;
+}
+
+/* ========================= */
+/* ARTICULOS */
+/* ========================= */
+
+.contenedor{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+border-radius:15px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+body.theme-light .card{
+background: rgba(255,255,255,0.92);
+color: #111;
+border-color: rgba(0,0,0,0.12);
+}
+
+body.theme-light .card h2{
+color: #0f4c3a;
+}
+
+body.theme-light .card p,
+body.theme-light .card span,
+body.theme-light .card small{
+color: #1f2933;
+}
+
+body.theme-dark .card{
+background: rgba(0,0,0,0.35);
+color: #fff;
+border-color: rgba(255,255,255,0.1);
+}
+
+body.theme-dark .card h2{
+color: #00ff88;
+}
+
+body.theme-dark .card p,
+body.theme-dark .card span,
+body.theme-dark .card small{
+color: #e8f9ff;
+}
+
+.card h2{
+color:#00ff88;
+margin-bottom:10px;
+}
+
+.card p{
+line-height:1.7;
+white-space:pre-line;
+margin-bottom:16px;
+}
+
+.hashtags{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:8px;
+}
+
+.tag{
+background:rgba(0,255,136,0.12);
+color:#00ff88;
+padding:6px 10px;
+border-radius:999px;
+cursor:pointer;
+font-size:.9rem;
+transition:.2s;
+}
+
+.tag:hover{
+background:rgba(0,255,136,0.22);
+}
+
+/* ========================= */
+/* BOTONES */
+/* ========================= */
+
+button{
+background:#00ff88;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+color:#111;
+}
+
+button:hover{
+opacity:.9;
+}
+
+.blog-actions{
+display:flex;
+justify-content:center;
+margin:30px 0;
+}
+
+.btn-subir-post{
+background:#ffb703;
+color:#111;
+padding:12px 20px;
+font-size:1rem;
+}
+
+.mensaje-error{
+    color:#ff7f7f;
+    background:rgba(255,127,127,0.12);
+    border:1px solid rgba(255,127,127,0.3);
+    padding:10px 14px;
+    border-radius:12px;
+    margin-bottom:14px;
+    font-size:0.95rem;
+}
+
+/* ========================= */
+/* PANEL ADMIN */
+/* ========================= */
+
+.admin-panel{
+position:fixed;
+top:20px;
+right:20px;
+display:none;
+flex-direction:column;
+gap:10px;
+z-index:150;
+}
+
+/* ========================= */
+/* FORMULARIOS */
+/* ========================= */
+
+.formulario{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#1a2027;
+padding:25px;
+border-radius:15px;
+width:380px;
+z-index:300;
+}
+
+.formulario h2{
+margin-bottom:15px;
+color:#00ff88;
+}
+
+.formulario h3{
+color:#00ff88;
+margin-top:15px;
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select{
+width:100%;
+margin-bottom:15px;
+padding:10px;
+border:none;
+border-radius:10px;
+background:#2c343d;
+color:white;
+}
+
+.formulario textarea{
+resize:none;
+height:120px;
+}
+
+.formulario hr{
+margin:15px 0;
+border:none;
+height:1px;
+background:rgba(255,255,255,.3);
+}
+
+/* ========================= */
+/* CERRAR FORM */
+/* ========================= */
+
+.cerrar-form{
+position:absolute;
+top:10px;
+right:10px;
+width:35px;
+height:35px;
+padding:0;
+border-radius:50%;
+background:#ff4444;
+color:white;
+font-size:18px;
+}
+
+/* ========================= */
+/* OVERLAY */
+/* ========================= */
+
+.overlay{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.6);
+z-index:250;
+}
+
+/* ========================= */
+/* RAYO */
+/* ========================= */
+
+.flash{
+position:fixed;
+inset:0;
+background:white;
+opacity:0;
+pointer-events:none;
+z-index:-10;
+}
+
+/* ========================= */
+/* LLUVIA */
+/* ========================= */
+
+.lluvia{
+position:fixed;
+top:-250px;
+width:3px;
+height:220px;
+background:
+linear-gradient(
+transparent,
+rgba(255,255,255,.8)
+);
+animation:caer linear infinite;
+pointer-events:none;
+z-index:-5;
+}
+
+@keyframes caer{
+from{
+transform:translateY(-250px);
+}
+to{
+transform:translateY(120vh);
+}
+}
+
+/* ========================= */
+/* BOTONES ADMIN */
+/* ========================= */
+
+.admin-acciones{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.btn-editar{
+background:#ffaa00;
+}
+
+.btn-eliminar{
+background:#ff4444;
+color:white;
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media(max-width:900px){
+#busqueda,
+#sugerencias{
+width:90%;
+}
+.formulario{
+width:90%;
+}
+}
+
+.categoria-card{
+position:relative;
+}
+
+.categoria-card .admin-acciones{
+position:absolute;
+top:10px;
+right:10px;
+z-index:1000;
+display:flex;
+gap:5px;
+}
+
+.categoria-card .btn-editar,
+.categoria-card .btn-eliminar{
+padding:5px 8px;
+font-size:.8rem;
+}
+
+#sugerenciasCategoria{
+width:60%;
+max-width:750px;
+background:#1f252c;
+border-radius:0 0 15px 15px;
+overflow:hidden;
+}
+
+/* ========================= */
+/* BARRA SUPERIOR */
+/* ========================= */
+
+.topbar{
+position:fixed;
+top:20px;
+left:30px;
+right:30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:5000;
+}
+
+#usuarioArea{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+#btnLogin{
+background:#1ea85f;
+border:none;
+color:white;
+padding:10px 18px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+#btnLogin:hover{
+transform:scale(1.05);
+background:#27c26d;
+}
+
+.menu-button{
+width:44px;
+height:44px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:6px;
+border:none;
+background:rgba(255,255,255,0.14);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.18);
+border-radius:14px;
+cursor:pointer;
+transition:transform .25s ease, background .25s ease;
+}
+
+.menu-button span{
+width:22px;
+height:3px;
+background:white;
+border-radius:999px;
+display:block;
+}
+
+.menu-button:hover{
+background:rgba(255,255,255,0.24);
+transform:scale(1.05);
+}
+
+.topbar-left{
+display:flex;
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.menu-overlay{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.45);
+z-index:5900;
+}
+
+.menu-overlay.active{
+display:block;
+}
+
+.side-menu{
+position:fixed;
+top:20px;
+left:-100%;
+width:min(42vw,320px);
+max-width:320px;
+height:calc(100vh - 40px);
+background:rgba(255,255,255,0.95);
+backdrop-filter:blur(18px);
+border-radius:0 24px 24px 0;
+box-shadow:0 20px 60px rgba(0,0,0,0.25);
+padding:24px 18px;
+display:flex;
+flex-direction:column;
+gap:24px;
+z-index:6000;
+transition:left .3s ease;
+}
+
+.side-menu.open{
+left:10px;
+}
+
+.menu-close{
+width:38px;
+height:38px;
+align-self:flex-end;
+border:none;
+background:rgba(0,0,0,0.08);
+color:#111;
+border-radius:12px;
+font-size:1.1rem;
+cursor:pointer;
+}
+
+.menu-nav{
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.menu-link{
+color:#111;
+text-decoration:none;
+background:rgba(0,0,0,0.04);
+padding:14px 16px;
+border-radius:14px;
+font-weight:700;
+transition:background .25s ease, transform .25s ease;
+}
+
+.menu-link:hover{
+background:rgba(0,0,0,0.08);
+transform:translateX(3px);
+}
+
+.ubicacion-clima{
+display:flex;
+flex-direction:column;
+align-items:flex-end;
+gap:2px;
+background:transparent;
+padding:4px 0;
+font-size:0.75rem;
+z-index:6000;
+position:relative;
+}
+
+#horaActual{
+font-size:1.1rem;
+font-weight:bold;
+color:#00ff88;
+}
+
+#ciudadNombre{
+font-size:0.8rem;
+color:rgba(255,255,255,0.8);
+font-weight:500;
+}
+
+#ubicacionTexto{
+font-size:0.75rem;
+color:rgba(255,255,255,0.7);
+cursor:pointer;
+transition:color 0.3s;
+}
+
+#ubicacionTexto:hover{
+color:#00ff88;
+}
+
+#climaDescripcion{
+font-size:0.75rem;
+color:rgba(0,255,136,0.9);
+margin-top:2px;
+}
+
+.btn-ubicacion{
+background:rgba(0,255,136,0.1);
+border:1px solid rgba(0,255,136,0.3);
+color:white;
+padding:8px 12px;
+border-radius:8px;
+cursor:pointer;
+font-size:1rem;
+transition:all 0.3s;
+}
+
+.btn-ubicacion:hover{
+background:rgba(0,255,136,0.2);
+border-color:rgba(0,255,136,0.6);
+transform:scale(1.1);
+}
+
+/* ========================= */
+/* TEMAS CLIMÁTICOS */
+/* ========================= */
+
+body.clima-dia-despejado {
+    background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 100%) !important;
+}
+
+body.clima-noche-despejada {
+    background: linear-gradient(180deg, #0a1428 0%, #1b2d54 100%) !important;
+}
+
+body.clima-noche-despejada::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #eee, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 60% 70%, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 50% 50%, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 80% 10%, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 90% 60%, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 30% 80%, #fff, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200% 200%, 300% 300%, 250% 250%, 350% 350%, 400% 400%, 300% 300%;
+    background-position: 0% 0%, 40% 60%, 130% 270%, 70% 100%, 100% 0%, 50% 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body.clima-dia-nublado {
+    background: linear-gradient(180deg, #5a5f6f 0%, #7a8090 100%) !important;
+}
+
+body.clima-noche-nublada {
+    background: linear-gradient(180deg, #1a1f2e 0%, #2a3040 100%) !important;
+}
+
+body.clima-dia-niebla {
+    background: linear-gradient(180deg, #6a7080 0%, #8a9aaa 100%) !important;
+}
+
+body.clima-noche-niebla {
+    background: linear-gradient(180deg, #2a3545 0%, #4a5060 100%) !important;
+}
+
+body.clima-dia-lluvia {
+    background: linear-gradient(180deg, #4a5060 0%, #6a7080 100%) !important;
+}
+
+body.clima-noche-lluvia {
+    background: linear-gradient(180deg, #0f1623 0%, #2a3545 100%) !important;
+}
+
+body.clima-dia-nieve {
+    background: linear-gradient(180deg, #cbd5e1 0%, #f1f5f9 100%) !important;
+}
+
+body.clima-noche-nieve {
+    background: linear-gradient(180deg, #334155 0%, #64748b 100%) !important;
+}
+
+body.clima-dia-tormenta {
+    background: linear-gradient(180deg, #3d3d3d 0%, #5a5a5a 100%) !important;
+}
+
+body.clima-noche-tormenta {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important;
+}
+
+body.clima-dia-tormenta .lluvia,
+body.clima-noche-tormenta .lluvia {
+    animation: caer-fuerte linear infinite !important;
+    opacity: 0.9 !important;
+}
+
+@keyframes caer-fuerte {
+    from { transform: translateY(-250px); }
+    to { transform: translateY(120vh); }
+}
+
+body.clima-dia-tormenta .flash,
+body.clima-noche-tormenta .flash {
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.usuario-info{
+display:flex;
+align-items:center;
+gap:10px;
+background:rgba(0,0,0,.4);
+padding:8px 12px;
+border-radius:12px;
+backdrop-filter:blur(5px);
+cursor:pointer;
+}
+
+.usuario-foto{
+width:40px;
+height:40px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #1ea85f;
+}
+
+.usuario-nombre{
+font-weight:bold;
+color:white;
+}
+
+/* ========================= */
+/* LOGIN */
+/* ========================= */
+
+#loginForm{
+background:#1ea85f;
+color:white;
+max-width:450px;
+}
+
+#loginForm h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+#loginForm input{
+margin-bottom:10px;
+color:white;
+}
+
+#loginForm button{
+width:100%;
+background:white;
+color:#1ea85f;
+margin-bottom:10px;
+}
+
+/* ========================= */
+/* FOTO PERFIL */
+/* ========================= */
+
+#fotoPerfilForm{
+max-width:400px;
+}
+
+#fotoPerfilForm h2{
+text-align:center;
+margin-bottom:15px;
+}
+
+/* ========================= */
+/* ACCIONES ARTICULO */
+/* ========================= */
+
+.acciones-articulo{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.acciones-articulo button{
+background:none;
+border:none;
+font-size:1.3rem;
+cursor:pointer;
+transition:.2s;
+color:white;
+}
+
+.acciones-articulo button:hover{
+transform:scale(1.15);
+}
+
+.btn-like.active,
+.btn-guardar.active{
+    color:#00ff88;
+}
+
+.guardado-card{
+    display:flex;
+    gap:15px;
+    align-items:flex-start;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:12px;
+}
+
+.guardado-card img{
+    width:100px;
+    height:80px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.guardado-info h4{
+    margin:0 0 8px;
+    font-size:1rem;
+}
+
+.guardado-info p{
+    margin:0 0 10px;
+    color:rgba(255,255,255,0.8);
+}
+
+.guardado-info button{
+    background:#00ff88;
+    color:#111;
+    border:none;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.comentario{
+    margin-bottom:12px;
+    padding:12px;
+    background:rgba(255,255,255,0.05);
+    border-radius:12px;
+    color:white;
+}
+
+.comentario strong{
+    color:#00ff88;
+}
+
+.actividad-item{
+    margin-bottom:12px;
+    padding:12px;
+    background:rgba(255,255,255,0.05);
+    border-radius:12px;
+}
+
+.actividad-item strong{
+    display:block;
+    margin-bottom:6px;
+    color:#00ff88;
+}
+
+.actividad-item p{
+    margin:0;
+    color:rgba(255,255,255,0.9);
+}
+
+#actividadLista{
+    max-height:400px;
+    overflow-y:auto;
+    padding-right:10px;
+}
+
+.contador{
+    background:#00ff88;
+    color:#111;
+    border-radius:50%;
+    padding:2px 6px;
+    font-size:0.8rem;
+    font-weight:bold;
+    margin-left:5px;
+}

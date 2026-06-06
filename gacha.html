@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Green4ever - Gacha</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="background-layer"></div>
+
+<div class="page-front">
+
+    <div class="topbar">
+
+        <div class="topbar-left">
+
+            <button class="menu-button" onclick="abrirMenu()" aria-label="Abrir menú">
+
+                <span></span>
+
+                <span></span>
+
+                <span></span>
+
+            </button>
+
+            <div class="logo">GREEN4EVER</div>
+
+        </div>
+
+        <div id="usuarioArea"></div>
+
+    </div>
+
+    <div class="menu-overlay" id="menuOverlay" onclick="cerrarMenu()"></div>
+
+    <div class="side-menu" id="sideMenu">
+
+        <button class="menu-close" onclick="cerrarMenu()">✕</button>
+
+        <nav class="menu-nav">
+
+            <a href="index.html" class="menu-link">Inicio</a>
+
+            <a href="hogar.html" class="menu-link">Hogar</a>
+
+            <a href="blog.html" class="menu-link">Blog</a>
+
+            <a href="gacha.html" class="menu-link">Gacha</a>
+
+        </nav>
+
+    </div>
+
+    <section class="contenido-section">
+
+        <h2 class="titulo-seccion">Gacha</h2>
+
+        <div class="contenedor">
+
+            <p>Contenido de la sección Gacha. Aquí puedes añadir tu juego o funcionalidad.</p>
+
+        </div>
+
+    </section>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="flash" id="flash"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Green4ever - Inicio</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="background-layer"></div>
+
+<div class="page-front">
+
+<div class="topbar">
+
+<div class="topbar-left">
+
+<button class="menu-button" onclick="abrirMenu()" aria-label="Abrir menú">
+
+<span></span>
+
+<span></span>
+
+<span></span>
+
+</button>
+
+<div class="logo">GREEN4EVER</div>
+
+</div>
+
+<div id="usuarioArea"></div>
+
+</div>
+
+<div class="menu-overlay" id="menuOverlay" onclick="cerrarMenu()"></div>
+
+<div class="side-menu" id="sideMenu">
+
+<button class="menu-close" onclick="cerrarMenu()">✕</button>
+
+<nav class="menu-nav">
+
+<a href="index.html" class="menu-link">Inicio</a>
+
+<a href="hogar.html" class="menu-link">Hogar</a>
+
+<a href="blog.html" class="menu-link">Blog</a>
+
+<a href="gacha.html" class="menu-link">Gacha</a>
+
+</nav>
+
+<hr style="opacity:0.3;margin:10px 0;">
+
+<div class="menu-section">
+
+<button class="menu-toggle" onclick="toggleAjustes()">⚙️ Ajustes</button>
+
+<div class="ajustes-submenu" id="ajustesSubmenu" style="display:none;margin-top:10px;">
+
+<label class="menu-checkbox">
+
+<input type="checkbox" id="efectosToggle" onchange="toggleEfectos()">
+
+Efectos de fondo
+
+</label>
+
+<button class="menu-btn" onclick="abrirSelectorFondo()">🖼️ Cambiar fondo</button>
+
+<button class="menu-btn" onclick="abrirSelectorMusica()">🎵 Agregar música</button>
+
+<button class="menu-btn" onclick="abrirPlaylist()">📋 Playlist</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="ubicacion-clima">
+
+<div id="horaActual">--:--</div>
+
+<div id="ciudadNombre">???</div>
+
+<div id="ubicacionTexto">📍 ???</div>
+
+<div id="climaDescripcion">???</div>
+
+<button class="btn-ubicacion" onclick="solicitarUbicacion()" title="Permitir acceso a ubicación">📍</button>
+
+</div>
+
+<div class="busqueda-container">
+
+<input type="text" id="busqueda" placeholder="Buscar artículos o hashtags..." autocomplete="off">
+
+<div id="sugerencias"></div>
+
+</div>
+
+<section class="categorias-section">
+
+<h2 class="titulo-seccion">Categorías</h2>
+
+<div class="categorias-container" id="categoriasContainer">
+
+<p>Cargando categorías...</p>
+
+</div>
+
+</section>
+
+<section class="contenido-section">
+
+<h2 class="titulo-seccion">Artículos recientes</h2>
+
+<div class="contenedor" id="contenedor">
+
+<p>Cargando artículos...</p>
+
+</div>
+
+</section>
+
+<div class="admin-panel" id="adminPanel" style="display:none;">
+
+<button onclick="mostrarFormularioArticulo()">Agregar Artículo</button>
+
+<button onclick="mostrarFormularioCategoria()">Nueva Categoría</button>
+
+<button onclick="abrirActividad()">Ver actividad</button>
+
+<button onclick="cerrarAdmin()">Cerrar Admin</button>
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="formulario" id="formArticulo" style="display:none;">
+
+<button class="cerrar-form" onclick="cerrarFormularios()">✕</button>
+
+<h2>Nuevo Artículo</h2>
+
+<input type="hidden" id="articuloEditando" value="">
+
+<input type="text" id="titulo" placeholder="Título">
+
+<input type="text" id="hashtags" placeholder="Hashtags separados por espacios o comas">
+
+<select id="categoriaSelect"><option value="general">General</option></select>
+
+<input type="file" id="imagen" accept="image/*">
+
+<textarea id="texto" placeholder="Información"></textarea>
+
+<button type="button" onclick="mejorarTextoArticulo()">Mejorar texto</button>
+
+<button onclick="guardarArticulo()">Guardar</button>
+
+</div>
+
+<div class="formulario" id="formCategoria" style="display:none;">
+
+<button class="cerrar-form" onclick="cerrarFormularios()">✕</button>
+
+<h2>Nueva Categoría</h2>
+
+<input type="text" id="nombreCategoria" placeholder="Nombre de la categoría">
+
+<button onclick="guardarCategoria()">Guardar</button>
+
+</div>
+
+<div class="formulario" id="loginForm" style="display:none;">
+
+<button class="cerrar-form" onclick="cerrarLogin()">✕</button>
+
+<h2>GREEN4EVER</h2>
+
+<div class="mensaje-error" id="loginErrorMessage"></div>
+
+<input type="email" id="loginCorreo" placeholder="Correo electrónico">
+
+<input type="password" id="loginPassword" placeholder="Contraseña">
+
+<button onclick="iniciarSesion()">Iniciar sesión</button>
+
+<hr>
+
+<h3>Crear cuenta</h3>
+
+<input type="email" id="registroCorreo" placeholder="Correo electrónico">
+
+<input type="text" id="registroUsuario" placeholder="Nombre de usuario">
+
+<input type="password" id="registroPassword" placeholder="Contraseña">
+
+<button onclick="registrarUsuario()">Registrarse</button>
+
+</div>
+
+<div class="formulario" id="fotoPerfilForm" style="display:none;">
+
+<button class="cerrar-form" onclick="cerrarFotoPerfil()">✕</button>
+
+<h2>Foto de perfil</h2>
+
+<input type="file" id="fotoPerfil" accept="image/*">
+
+<button onclick="guardarFotoPerfil()">Guardar</button>
+
+</div>
+
+<div class="formulario" id="perfilForm" style="display:none;">
+
+<button class="cerrar-form" onclick="cerrarPerfil()">✕</button>
+
+<h2>Mi perfil</h2>
+
+<input type="text" id="perfilUsuario" placeholder="Nombre de usuario">
+
+<textarea id="perfilDescripcion" placeholder="Breve descripción"></textarea>
+
+<input type="file" id="perfilFoto" accept="image/*">
+
+<button onclick="guardarPerfil()">Guardar perfil</button>
+
+<hr>
+
+<h3>Guardados</h3>
+
+<div id="guardadosPerfil"></div>
+
+</div>
+
+<div class="formulario" id="comentariosForm" style="display:none;">
+
+<button class="cerrar-form" onclick="cerrarComentarios()">✕</button>
+
+<h2>Comentarios</h2>
+
+<div id="comentariosLista"></div>
+
+<textarea id="comentarioTexto" placeholder="Escribe un comentario"></textarea>
+
+<input type="hidden" id="comentarioArticuloId" value="">
+
+<button onclick="agregarComentario()">Enviar comentario</button>
+
+</div>
+
+<div class="formulario" id="actividadForm" style="display:none;">
+
+<button class="cerrar-form" onclick="cerrarActividad()">✕</button>
+
+<h2>Actividad Admin</h2>
+
+<div id="actividadLista"></div>
+
+</div>
+
+<div class="formulario" id="selectorFondoForm" style="display:none;">
+
+<button class="cerrar-form" onclick="cerrarSelectorFondo()">✕</button>
+
+<h2>Cambiar fondo</h2>
+
+<input type="file" id="inputFondo" accept="image/*,video/*" onchange="aplicarFondo()">
+
+<button onclick="limpiarFondo()">Limpiar fondo</button>
+
+</div>
+
+<div class="formulario" id="selectorMusicaForm" style="display:none;">
+
+<button class="cerrar-form" onclick="cerrarSelectorMusica()">✕</button>
+
+<h2>Agregar música</h2>
+
+<input type="file" id="inputMusica" accept="audio/*" onchange="agregarMusicaPlaylist()">
+
+</div>
+
+<div class="formulario" id="playlistForm" style="display:none;">
+
+<button class="cerrar-form" onclick="cerrarPlaylist()">✕</button>
+
+<h2>Mi Playlist</h2>
+
+<div id="playlistLista" style="max-height:350px;overflow-y:auto;margin-bottom:15px;">
+
+<p>No hay canciones</p>
+
+</div>
+
+<button onclick="reproducirPlaylist()">▶️ Reproducir</button>
+
+<button onclick="pausarPlaylist()">⏸️ Pausar</button>
+
+</div>
+
+<div class="flash" id="flash"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
