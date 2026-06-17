@@ -1,18 +1,58 @@
 const PASSWORD = "weshlynxmaria";
 
-let usuarios = JSON.parse(localStorage.getItem("green_usuarios")) || [];
+function cargarJSON(key, fallback){
+    try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+        return fallback;
+    }
+}
 
-let usuarioActual = JSON.parse(localStorage.getItem("green_usuario_actual")) || null;
+const defaultCategorias = [
+    { nombre: "General", imagen: null },
+    { nombre: "Hogar", imagen: null },
+    { nombre: "Blog", imagen: null }
+];
+
+const defaultArticulos = [
+    {
+        id: 1,
+        titulo: "Bienvenido a Green4ever",
+        texto: "Explora artículos, hashtags y tips ecológicos.",
+        categoria: "General",
+        imagen: "",
+        likes: [],
+        comentarios: [],
+        guardados: [],
+        hashtags: ["#verde", "#inicio"]
+    },
+    {
+        id: 2,
+        titulo: "Consejos para el hogar",
+        texto: "Pequeños cambios para una casa más sostenible.",
+        categoria: "Hogar",
+        imagen: "",
+        likes: [],
+        comentarios: [],
+        guardados: [],
+        hashtags: ["#hogar", "#sostenibilidad"]
+    }
+];
+
+let usuarios = cargarJSON("green_usuarios", []);
+
+let usuarioActual = cargarJSON("green_usuario_actual", null);
 
 let adminActivo = false;
 
 let articuloEditando = null;
 
-let articulos = JSON.parse(localStorage.getItem("green_articulos")) || [];
+let articulos = cargarJSON("green_articulos", defaultArticulos);
 
-let categorias = JSON.parse(localStorage.getItem("green_categorias")) || [];
+let categorias = cargarJSON("green_categorias", defaultCategorias);
 
-let actividad = JSON.parse(localStorage.getItem("green_actividad")) || [];
+let actividad = cargarJSON("green_actividad", []);
 
 let guestCount = parseInt(localStorage.getItem("green_guest_count")) || 0;
 
@@ -91,243 +131,80 @@ function cerrarMenu(){
     if(overlay) overlay.classList.remove("active");
 }
 
-const WEATHER_CODES = {
-    0: "☀️ Despejado", 1: "🌤️ Principalmente despejado", 2: "🌤️ Parcialmente nublado",
-    3: "☁️ Nublado", 45: "🌫️ Niebla", 48: "🌫️ Niebla con escarcha",
-    51: "🌧️ Llovizna ligera", 53: "🌧️ Llovizna moderada", 55: "🌧️ Llovizna densa",
-    61: "🌧️ Lluvia ligera", 63: "🌧️ Lluvia moderada", 65: "⛈️ Lluvia fuerte",
-    71: "🌨️ Nieve ligera", 73: "🌨️ Nieve moderada", 75: "🌨️ Nieve fuerte", 77: "🌨️ Nieve granulada",
-    80: "🌧️ Chubascos ligeros", 81: "🌧️ Chubascos moderados", 82: "⛈️ Chubascos fuertes",
-    85: "🌨️ Chaparrones de nieve ligeros", 86: "🌨️ Chaparrones de nieve fuertes",
-    95: "⛈️ Tormenta", 96: "⛈️ Tormenta con granizo", 99: "⛈️ Tormenta fuerte con granizo"
-};
-
-function obtenerDescripcionClima(codigo){
-    return WEATHER_CODES[codigo] || "🌤️ Desconocido";
+function toggleAjustes(){
+    const submenu = document.getElementById("ajustesSubmenu");
+    if(!submenu) return;
+    submenu.style.display = submenu.style.display === "block" ? "none" : "block";
 }
 
-function actualizarHora(){
-    const ahora = new Date();
-    const horas = String(ahora.getHours()).padStart(2, '0');
-    const minutos = String(ahora.getMinutes()).padStart(2, '0');
-    const elemento = document.getElementById("horaActual");
-    if(elemento) elemento.textContent = `${horas}:${minutos}`;
+function toggleEfectos(){
+    document.body.classList.toggle("efectos-activos");
 }
 
-async function obtenerCiudad(lat, lon){
-    try{
-        const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
-        const data = await response.json();
-        const ciudad = data.address?.city || data.address?.town || data.address?.village || data.address?.county || "Ubicación desconocida";
-        return ciudad;
-    }catch(error){
-        console.log("Error obteniendo ciudad:", error);
-        return "Ubicación desconocida";
-    }
+function abrirSelectorFondo(){
+    const form = document.getElementById("selectorFondoForm");
+    const overlay = document.getElementById("overlay");
+    if(form) form.style.display = "block";
+    if(overlay) overlay.style.display = "block";
 }
 
-async function obtenerClima(lat, lon){
-    try{
-        const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,relative_humidity_2m,is_day&timezone=auto`);
-        const data = await response.json();
-        const temp = Math.round(data.current.temperature_2m);
-        const humid = data.current.relative_humidity_2m;
-        const codigoClima = data.current.weather_code;
-        const esDia = data.current.is_day;
-
-        const ciudad = await obtenerCiudad(lat, lon);
-        const descripcion = obtenerDescripcionClima(codigoClima);
-
-        if(!elemCiudad && !elemTemp && !elemDesc) return;
-        const elemCiudad = document.getElementById("ciudadNombre");
-        const elemTemp = document.getElementById("ubicacionTexto");
-        const elemDesc = document.getElementById("climaDescripcion");
-
-        if(elemCiudad) elemCiudad.textContent = ciudad;
-        if(elemTemp){
-            elemTemp.textContent = `🌡️ ${temp}°C 💧 ${humid}%`;
-            elemTemp.title = `Temperatura: ${temp}°C, Humedad: ${humid}%`;
-        }
-        if(elemDesc) elemDesc.textContent = descripcion;
-
-        aplicarTemaClimatico(codigoClima, esDia);
-        logActividad(`Ubicación: ${ciudad} - ${temp}°C - ${descripcion}`);
-    }catch(error){
-        console.log("Error obteniendo clima:", error);
-    }
+function cerrarSelectorFondo(){
+    const form = document.getElementById("selectorFondoForm");
+    const overlay = document.getElementById("overlay");
+    if(form) form.style.display = "none";
+    if(overlay) overlay.style.display = "none";
 }
 
-function aplicarTemaClimatico(codigoClima, esDia){
-    const body = document.body;
-    let clase = "";
-
-    if(codigoClima === 0 || codigoClima === 1){
-        clase = esDia ? "clima-dia-despejado" : "clima-noche-despejada";
-        limpiarLluvia();
-    }
-    else if(codigoClima === 2 || codigoClima === 3){
-        clase = esDia ? "clima-dia-nublado" : "clima-noche-nublada";
-        limpiarLluvia();
-    }
-    else if(codigoClima === 45 || codigoClima === 48){
-        clase = esDia ? "clima-dia-niebla" : "clima-noche-niebla";
-        limpiarLluvia();
-    }
-    else if(codigoClima >= 51 && codigoClima <= 67){
-        clase = esDia ? "clima-dia-lluvia" : "clima-noche-lluvia";
-        crearLluvia(1.5);
-    }
-    else if(codigoClima >= 71 && codigoClima <= 86){
-        clase = esDia ? "clima-dia-nieve" : "clima-noche-nieve";
-        crearLluvia(2);
-    }
-    else if(codigoClima >= 95 && codigoClima <= 99){
-        clase = esDia ? "clima-dia-tormenta" : "clima-noche-tormenta";
-        crearLluvia(3);
-        iniciarTormenta();
-    }
-
-    body.classList.remove("clima-dia-despejado", "clima-noche-despejado", "clima-dia-nublado", "clima-noche-nublada",
-        "clima-dia-niebla", "clima-noche-niebla", "clima-dia-lluvia", "clima-noche-lluvia",
-        "clima-dia-nieve", "clima-noche-nieve", "clima-dia-tormenta", "clima-noche-tormenta", "theme-light", "theme-dark");
-
-    const tema = (clase === "clima-dia-despejado" || clase === "clima-dia-nieve") ? "theme-light" : "theme-dark";
-    body.classList.add(clase, tema);
+function abrirSelectorMusica(){
+    const form = document.getElementById("selectorMusicaForm");
+    const overlay = document.getElementById("overlay");
+    if(form) form.style.display = "block";
+    if(overlay) overlay.style.display = "block";
 }
 
-function iniciarTormenta(){
-    detenerTormenta();
-    const rayosPorTormenta = setInterval(()=>{
-        const espera = Math.random() * 3000 + 2000;
-        setTimeout(()=>{
-            rayoTormenta();
-            reproducirSonidoTrueno();
-        }, espera);
-    }, 6000);
-    window.intervaloTormentaActual = rayosPorTormenta;
+function cerrarSelectorMusica(){
+    const form = document.getElementById("selectorMusicaForm");
+    const overlay = document.getElementById("overlay");
+    if(form) form.style.display = "none";
+    if(overlay) overlay.style.display = "none";
 }
 
-function rayoTormenta(){
-    const flash = document.getElementById("flash");
-    if(!flash) return;
-    flash.style.transition = "none";
-    flash.style.opacity = "0.7";
-    setTimeout(()=>{ flash.style.opacity = "0.3"; }, 50);
-    setTimeout(()=>{
-        flash.style.transition = "opacity 0.15s";
-        flash.style.opacity = "0";
-    }, 100);
+function abrirPlaylist(){
+    const form = document.getElementById("playlistForm");
+    const overlay = document.getElementById("overlay");
+    if(form) form.style.display = "block";
+    if(overlay) overlay.style.display = "block";
 }
 
-function detenerTormenta(){
-    if(window.intervaloTormentaActual){
-        clearInterval(window.intervaloTormentaActual);
-        window.intervaloTormentaActual = null;
-    }
+function cerrarPlaylist(){
+    const form = document.getElementById("playlistForm");
+    const overlay = document.getElementById("overlay");
+    if(form) form.style.display = "none";
+    if(overlay) overlay.style.display = "none";
 }
 
-function reproducirSonidoTrueno(){
-    try{
-        if(!window.audioContext){
-            window.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        const ctx = window.audioContext;
-        const tiempoActual = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.frequency.setValueAtTime(200, tiempoActual);
-        osc.frequency.exponentialRampToValueAtTime(40, tiempoActual + 0.8);
-        gain.gain.setValueAtTime(0.2, tiempoActual);
-        gain.gain.exponentialRampToValueAtTime(0.01, tiempoActual + 1);
-        osc.start(tiempoActual);
-        osc.stop(tiempoActual + 1);
-    }catch(e){
-        console.log("Audio no disponible");
-    }
+function limpiarFondo(){
+    document.body.style.backgroundImage = "";
 }
 
-function solicitarUbicacion(){
-    if(navigator.geolocation){
-        navigator.geolocation.getCurrentPosition(
-            (position)=>{
-                localStorage.setItem("green_ubicacion_permitida","true");
-                ubicacionPermitida = true;
-                obtenerClima(position.coords.latitude, position.coords.longitude);
-            },
-            (error)=>{
-                alert("No se pudo obtener ubicación. Verifica los permisos del navegador.");
-            }
-        );
-    }else{
-        alert("Tu navegador no soporta geolocalización.");
-    }
+function aplicarFondo(){
+    const input = document.getElementById("inputFondo");
+    if(!input || !input.files || !input.files[0]) return;
+    const url = URL.createObjectURL(input.files[0]);
+    document.body.style.backgroundImage = `url(${url})`;
 }
 
-setInterval(actualizarHora, 1000);
-actualizarHora();
-
-function inicializarUbicacion(){
-    if(navigator.geolocation){
-        if(!ubicacionPermitida && (usuarioActual ? ubicacionSolicitadaPorUsuario() : ubicacionSolicitadaEnSesion)){
-            return;
-        }
-        navigator.geolocation.getCurrentPosition(
-            (position)=>{
-                localStorage.setItem("green_ubicacion_permitida", "true");
-                ubicacionPermitida = true;
-                obtenerClima(position.coords.latitude, position.coords.longitude);
-            },
-            (error)=>{
-                console.log("Permiso de ubicación denegado o no disponible");
-                if(error.code === error.PERMISSION_DENIED){
-                    localStorage.setItem("green_ubicacion_permitida", "false");
-                    marcarUbicacionSolicitada();
-                }
-            }
-        );
-    }
+function agregarMusicaPlaylist(){
+    alert("Función de música no implementada aún.");
 }
 
-window.addEventListener("load", inicializarUbicacion);
-
-let lluviaActiva = false;
-
-function crearLluvia(intensidad = 1){
-    limpiarLluvia();
-    const cantidad = 100 * intensidad;
-
-    for(let i=0; i<cantidad; i++){
-        const lluvia = document.createElement("div");
-        lluvia.classList.add("lluvia");
-        lluvia.style.left = Math.random() * 100 + "vw";
-        lluvia.style.animationDuration = (Math.random() * 1.5 + 1.2 - (intensidad * 0.3)) + "s";
-        lluvia.style.opacity = Math.random() * 0.8 + 0.2 + (intensidad * 0.1);
-        lluvia.style.zIndex = -5;
-        document.body.appendChild(lluvia);
-    }
-    lluviaActiva = true;
+function reproducirPlaylist(){
+    alert("Reproducción no implementada aún.");
 }
 
-function limpiarLluvia(){
-    const gotas = document.querySelectorAll(".lluvia");
-    gotas.forEach(gota => gota.remove());
-    lluviaActiva = false;
+function pausarPlaylist(){
+    alert("Pausa no implementada aún.");
 }
-
-function rayo(){
-    const flash = document.getElementById("flash");
-    if(!flash) return;
-    flash.style.transition = "none";
-    flash.style.opacity = "0.45";
-    setTimeout(()=>{
-        flash.style.transition = ".2s";
-        flash.style.opacity = "0";
-    },150);
-}
-
-setInterval(rayo, 30000);
 
 document.addEventListener("keydown", (e)=>{
     if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==="a"){
@@ -428,16 +305,27 @@ function guardarDatos(){
 }
 
 function mostrarFormularioArticulo(){
+    const formArticulo = document.getElementById("formArticulo");
+    const overlay = document.getElementById("overlay");
+    if(!formArticulo || !overlay) return;
+
     actualizarSelect();
     articuloEditando = null;
-    document.getElementById("articuloEditando").value = "";
-    document.getElementById("titulo").value = "";
-    document.getElementById("hashtags").value = "";
-    document.getElementById("texto").value = "";
-    document.getElementById("imagen").value = "";
-    document.getElementById("categoriaSelect").value = "general";
-    document.getElementById("formArticulo").style.display = "block";
-    document.getElementById("overlay").style.display = "block";
+    const articuloEditandoEl = document.getElementById("articuloEditando");
+    const tituloEl = document.getElementById("titulo");
+    const hashtagsEl = document.getElementById("hashtags");
+    const textoEl = document.getElementById("texto");
+    const imagenEl = document.getElementById("imagen");
+    const categoriaSelect = document.getElementById("categoriaSelect");
+
+    if(articuloEditandoEl) articuloEditandoEl.value = "";
+    if(tituloEl) tituloEl.value = "";
+    if(hashtagsEl) hashtagsEl.value = "";
+    if(textoEl) textoEl.value = "";
+    if(imagenEl) imagenEl.value = "";
+    if(categoriaSelect) categoriaSelect.value = "general";
+    formArticulo.style.display = "block";
+    overlay.style.display = "block";
 }
 
 function mejorarTextoArticulo(){
@@ -494,8 +382,12 @@ function buscarHashtag(tag){
 }
 
 function mostrarFormularioCategoria(){
-    document.getElementById("formCategoria").style.display = "block";
-    document.getElementById("overlay").style.display = "block";
+    const formCategoria = document.getElementById("formCategoria");
+    const overlay = document.getElementById("overlay");
+    if(!formCategoria || !overlay) return;
+
+    formCategoria.style.display = "block";
+    overlay.style.display = "block";
 }
 
 function cerrarFormularios(){
@@ -565,11 +457,14 @@ function actualizarPortadaCategoria(nombre){
     const primerArticulo = articulos.find(a=>a.categoria === nombre);
     if(primerArticulo){
         categoria.imagen = primerArticulo.imagen;
-    }else{
+    } else {
         categoria.imagen = null;
-        articulos.forEach(a=>{
+    }
+
+    articulos.forEach(a => {
         if(a.categoria === nombre) a.categoria = "general";
     });
+
     categorias = categorias.filter(c=>c.nombre !== nombre);
     guardarDatos();
     renderizarCategorias();
@@ -677,6 +572,11 @@ function renderizarArticulos(){
     if(!contenedor) return;
     contenedor.innerHTML = "";
 
+    if(articulos.length === 0){
+        contenedor.innerHTML = `<p>No hay artículos disponibles.</p>`;
+        return;
+    }
+
     articulos.forEach(a=>{
         const card = document.createElement("div");
         const liked = usuarioActual && a.likes.includes(usuarioActual.correo);
@@ -723,6 +623,11 @@ function renderizarCategorias(){
     if(!contenedor) return;
     contenedor.innerHTML = "";
 
+    if(categorias.length === 0){
+        contenedor.innerHTML = `<p>No hay categorías disponibles.</p>`;
+        return;
+    }
+
     categorias.forEach(cat=>{
         const div = document.createElement("div");
         div.className = "categoria-card";
@@ -745,8 +650,8 @@ function renderizarCategorias(){
     });
 }
 
-const buscador = document.getElementById("busqueda");
-const sugerencias = document.getElementById("sugerencias");
+let buscador = null;
+let sugerencias = null;
 
 function mostrarSugerencias(){
     if(!buscador || !sugerencias) return;
@@ -764,6 +669,14 @@ function mostrarSugerencias(){
             })
             .slice(0, 5);
 
+    if(resultados.length === 0){
+        const div = document.createElement("div");
+        div.className = "sugerencia";
+        div.innerText = valor === "" ? "No hay artículos para mostrar." : "No se encontraron resultados.";
+        sugerencias.appendChild(div);
+        return;
+    }
+
     resultados.forEach(a => {
         const div = document.createElement("div");
         div.className = "sugerencia";
@@ -780,7 +693,11 @@ function mostrarSugerencias(){
     });
 }
 
-if(buscador){
+function inicializarBusqueda(){
+    buscador = document.getElementById("busqueda");
+    sugerencias = document.getElementById("sugerencias");
+    if(!buscador || !sugerencias) return;
+
     buscador.addEventListener("input", mostrarSugerencias);
     buscador.addEventListener("focus", mostrarSugerencias);
     buscador.addEventListener("click", mostrarSugerencias);
@@ -815,9 +732,18 @@ window.addEventListener("click", (evento)=>{
     }
 });
 
-renderizarArticulos();
-renderizarCategorias();
-registrarIngreso();
+function inicializarApp(){
+    inicializarBusqueda();
+    renderizarArticulos();
+    renderizarCategorias();
+    registrarIngreso();
+}
+
+if(document.readyState === "loading"){
+    window.addEventListener("DOMContentLoaded", inicializarApp);
+} else {
+    inicializarApp();
+}
 
 function abrirLogin(){
     const errorMessage = document.getElementById("loginErrorMessage");
@@ -829,11 +755,16 @@ function abrirLogin(){
 function cerrarLogin(){
     document.getElementById("loginForm").style.display = "none";
     document.getElementById("overlay").style.display = "none";
-    document.getElementById("registroCorreeo").value = "";
-    document.getElementById("registroUsuario").value = "";
-    document.getElementById("registroPassword").value = "";
-    document.getElementById("loginCorreo").value = "";
-    document.getElementById("loginPassword").value = "";
+    const registroCorreoEl = document.getElementById("registroCorreo");
+    if(registroCorreoEl) registroCorreoEl.value = "";
+    const registroUsuarioEl = document.getElementById("registroUsuario");
+    if(registroUsuarioEl) registroUsuarioEl.value = "";
+    const registroPasswordEl = document.getElementById("registroPassword");
+    if(registroPasswordEl) registroPasswordEl.value = "";
+    const loginCorreoEl = document.getElementById("loginCorreo");
+    if(loginCorreoEl) loginCorreoEl.value = "";
+    const loginPasswordEl = document.getElementById("loginPassword");
+    if(loginPasswordEl) loginPasswordEl.value = "";
 }
 
 function registrarUsuario(){
